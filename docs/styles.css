@@ -444,3 +444,78 @@ dd { font-weight: 530; overflow-wrap: anywhere; }
   tr { break-inside: avoid; }
   .subtotal { padding: 6px; justify-content: end; }
 }
+
+/* Shipping calendar */
+.page-actions { display: flex; align-items: center; gap: 12px; }
+.control.plan { color: #194ed7; border-color: #cbdafa; }
+.link.plan { display: none; }
+.planner { width: min(590px, 94vw); }
+.intro { font-size: .94rem; color: var(--muted); text-wrap: pretty; }
+.calendar-card { padding: 18px; margin: 18px 0; border-radius: 16px; background: #f4f7fc; }
+.calendar-card label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 580; }
+#paid-on { color-scheme: light; background: white; border-radius: 10px; border: 1px solid #c9d4e8; padding: 7px 11px; min-height: 40px; min-width: 0; cursor: pointer; font-weight: 500; }
+#days { display: flex; justify-content: space-between; gap: 4px; margin-top: 14px; }
+.day { display: grid; flex: 1; gap: 6px; padding-block: 7px; text-align: center; background: var(--tone, white); color: var(--shade, #485c79); border-radius: 10px; }
+.day small { font-size: .8rem; font-weight: 500; }
+.day b { font-weight: 620; }
+.rest { color: #65758c; background: #e9eef6; }
+.batch-0 { --tone: #2459e6; --shade: white; }
+.batch-1 { --tone: #098278; --shade: white; }
+#date-message, .disclaimer { font-size: .84rem; color: var(--muted); margin-top: 12px; line-height: 1.45; }
+.batch { margin: 10px 0; border: 1px solid var(--line); border-radius: 14px; }
+.batch summary, .batch li { display: flex; align-items: center; gap: 12px; padding: 14px; }
+.batch summary { cursor: pointer; list-style: none; border-radius: 14px; }
+.batch summary:hover { background-color: #f8faff; }
+.batch summary::-webkit-details-marker { display: none; }
+.batch summary > .icon { color: var(--muted); }
+.batch[open] summary > .icon { transform: rotate(180deg); }
+.batch-symbol { display: grid; place-items: center; color: var(--shade); background: var(--tone); border-radius: 11px; width: 40px; height: 40px; }
+.batch-symbol .icon { width: 22px; height: 22px; }
+.batch b, .batch strong, .no-date strong { font-weight: 620; }
+.when strong { font-size: 1.05rem; }
+.when small, .batch li small { display: block; color: var(--muted); font-size: .84rem; margin-top: 2px; }
+.batch summary b, .batch li strong { margin-left: auto; white-space: nowrap; }
+.batch ul { list-style: none; padding: 0; margin: 0; }
+.batch li { font-size: .93rem; border-top: 1px solid var(--line); padding-block: 12px; }
+.batch .product-art { width: 34px; height: 34px; flex-shrink: 0; }
+.no-date { display: flex; align-items: flex-start; gap: 10px; padding-block: 11px 18px; font-size: .93rem; }
+.no-date .icon { margin-top: 2px; color: #a05a05; }
+.no-date p { margin-top: 2px; color: var(--muted); }
+.plan-total { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 14px; font-weight: 550; }
+.plan-total strong { font-size: 1.27rem; }
+@media screen and (max-width: 670px) {
+  .control.plan { display: none; }
+  .link.plan { display: inline-flex; align-self: flex-start; gap: 6px; margin-top: 12px; min-height: 28px; }
+  .link.plan .icon { width: 17px; }
+  .page-actions { display: contents; }
+  .planner { max-height: 92dvh; }
+  .planner .dialog-head { position: sticky; top: 0; padding-top: 12px; background: white; }
+  .calendar-card { padding: 12px; margin: 12px 0; }
+  #days { gap: 2px; }
+  .day { gap: 3px; border-radius: 6px; font-size: .9rem; }
+  .day small { font-size: .75rem; }
+  .batch summary, .batch li { gap: 8px; padding: 11px 10px; }
+  .batch summary { font-size: .94rem; }
+  .batch-symbol { width: 5px; height: 42px; flex: none; }
+  .batch-symbol .icon { display: none; }
+  .when strong { font-size: .94rem; }
+  .when small { font-size: .785rem; }
+  .batch li { font-size: .88rem; }
+  .batch .product-art { width: 29px; height: 29px; }
+  .calendar-card label { font-size: .93rem; }
+  #paid-on { padding: 6px; font-size: 1rem; }
+  .disclaimer { font-size: .82rem; }
+}
+@media screen and (max-width: 370px) {
+  .batch li .product-art { display: none; }
+  .calendar-card label { flex-wrap: wrap; }
+  .when small { font-size: .758rem; }
+  .batch summary { gap: 5px; font-size: .88rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes reveal { from { opacity: 0; transform: translateY(6px); } }
+  dialog[open], .batch[open] ul, #scenarios:not([hidden]) { animation: reveal .17s ease-out; }
+  .product-art { transition: transform .2s ease; }
+  tbody tr:hover .product-art { transform: scale(1.09); }
+  .art img { animation: reveal .42s ease-out; }
+}

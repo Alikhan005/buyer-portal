@@ -1,5 +1,6 @@
 import { scenarios, stages, snapshot, describe, selectItems, money, shipping, csv } from './order.js'
 import { icon } from './icons.js'
+import { openPlanner } from './planner.js'
 
 const $ = selector => document.querySelector(selector)
 const all = selector => document.querySelectorAll(selector)
@@ -21,11 +22,13 @@ function escape(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 }
 
-function openDialog(title, content, wide = false) {
+function openDialog(title, content, wide = false, planner = false) {
   $('#dialog-title').textContent = title
   $('#dialog-body').innerHTML = content
   dialog.classList.toggle('wide', wide)
+  dialog.classList.toggle('planner', planner)
   dialog.showModal()
+  dialog.scrollTop = 0
 }
 
 function showPayer() {
@@ -177,6 +180,9 @@ function changeScenario(id, updateUrl = true) {
   }
   toggleMenu(false)
   all('[data-id]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === view.id)))
+  all('.plan').forEach(button => {
+    button.hidden = view.total === null || view.id === 'shipped'
+  })
   renderStatus()
   renderInvoice()
   resetTable()
@@ -234,6 +240,7 @@ function listen() {
   })
   query.oninput = renderTable
   $('#reset').onclick = () => { resetTable(); query.focus() }
+  all('.plan').forEach(button => button.onclick = () => openPlanner(view, openDialog, escape))
   $('#details').onclick = showPayer
   $('#close').onclick = () => dialog.close()
   dialog.onclick = event => { if (event.target === dialog) dialog.close() }

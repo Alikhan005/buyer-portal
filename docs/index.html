@@ -46,7 +46,10 @@
           <button id="details" class="link" aria-haspopup="dialog">Реквизиты<span data-icon="right"></span></button>
         </div>
       </div>
-      <button class="control" id="print"><span data-icon="printer"></span><span class="print-label">Печать</span></button>
+      <div class="page-actions">
+        <button class="control plan" aria-haspopup="dialog"><span data-icon="calendar"></span>План отгрузки</button>
+        <button class="control" id="print"><span data-icon="printer"></span><span class="print-label">Печать</span></button>
+      </div>
     </div>
 
     <div class="overview">
@@ -61,6 +64,7 @@
           <img src="./assets/selection.webp" width="600" height="400" fetchpriority="high" alt="">
         </div>
         <div id="status-info" aria-live="polite" aria-atomic="true"></div>
+        <button class="link plan" aria-haspopup="dialog"><span data-icon="calendar"></span>План отгрузки</button>
         <button id="toggle-steps" aria-controls="progress" aria-expanded="false"><span></span><span data-icon="down"></span></button>
         <ol id="progress" aria-label="Этапы заявки"></ol>
       </section>
