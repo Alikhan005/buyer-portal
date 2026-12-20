@@ -1,0 +1,10 @@
+{
+  "name": "buyer-portal",
+  "version": "1.0.0",
+  "description": "Демонстрационный кабинет покупателя",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

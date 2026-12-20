@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Заявка | Гектор</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#items">Перейти к товарам</a>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><img src="./assets/logo.svg" width="38" height="38" alt="">Гектор</div>
+      <span class="subtitle">Кабинет покупателя</span>
+      <div class="demo" hidden>
+        <button type="button" id="switch" class="control" aria-expanded="false" aria-controls="scenarios">
+          <span data-icon="sliders"></span>Сценарии демо<span data-icon="down"></span>
+        </button>
+        <div id="scenarios" hidden>
+          <strong>Состояние заявки</strong>
+          <div id="choices" role="group" aria-label="Сценарии демо"></div>
+          <p>Учебные данные. Изменения видны только на этой странице.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="loading" class="wrap" role="status">Загружаем заявку…</div>
+  <noscript>Включите JavaScript для просмотра заявки.</noscript>
+  <main class="wrap" hidden>
+    <div class="title-row">
+      <div>
+        <div class="title">
+          <h1></h1>
+          <button class="icon-btn" data-copy="number" aria-label="Скопировать номер заявки" title="Скопировать номер заявки"><span data-icon="copy"></span></button>
+        </div>
+        <div class="buyer">
+          <span data-icon="building"></span>
+          <span id="payer-name"></span>
+          <button id="details" class="link" aria-haspopup="dialog">Реквизиты<span data-icon="right"></span></button>
+        </div>
+      </div>
+      <button class="control" id="print"><span data-icon="printer"></span><span class="print-label">Печать</span></button>
+    </div>
+
+    <div class="overview">
+      <section class="status card" aria-label="Обработка заявки">
+        <div class="dots"></div>
+        <div class="art">
+          <svg viewBox="0 0 320 180" fill="none" aria-hidden="true">
+            <path d="M6 129C-16 94 68 59 144 44S311 28 313 72C315 105 259 132 173 148S25 158 6 129Z" stroke="#91B3FA" stroke-dasharray="4 5" stroke-width="1.5"/>
+            <path d="M39 62v12m-6-6h12M277 21v10m-5-5h10M290 124v16m-8-8h16" stroke="#79A4FF" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="24" cy="87" r="4" fill="#99B8FF"/><circle cx="309" cy="85" r="4" fill="#689BFF"/>
+          </svg>
+          <img src="./assets/selection.webp" width="600" height="400" fetchpriority="high" alt="">
+        </div>
+        <div id="status-info" aria-live="polite" aria-atomic="true"></div>
+        <button id="toggle-steps" aria-controls="progress" aria-expanded="false"><span></span><span data-icon="down"></span></button>
+        <ol id="progress" aria-label="Этапы заявки"></ol>
+      </section>
+      <section class="amount card" aria-label="Сумма и оплата" id="invoice"></section>
+    </div>
+
+    <section class="card products" id="items" aria-labelledby="list-title">
+      <div class="toolbar">
+        <h2 id="list-title">Состав заявки</h2>
+        <div class="filters" role="group" aria-label="Фильтр по статусу">
+          <button data-filter="all" aria-pressed="true">Все <span></span></button>
+          <button data-filter="matched" aria-pressed="false">Подобраны <span></span></button>
+          <button data-filter="pending" aria-pressed="false">Ждут подбора <span></span></button>
+        </div>
+        <div class="tools">
+          <label class="search">
+            <span data-icon="search"></span>
+            <input id="query" type="search" aria-label="Поиск по названию или артикулу" placeholder="Поиск товаров" autocomplete="off">
+          </label>
+          <button class="control" id="export" title="Выгрузить видимые позиции в CSV" aria-label="Скачать таблицу в CSV"><span data-icon="sheet"></span>CSV</button>
+        </div>
+      </div>
+      <div role="status" class="sr" id="found"></div>
+      <table aria-labelledby="list-title">
+        <colgroup><col><col><col><col><col><col></colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Ваша заявка</th>
+            <th scope="col">Предложение поставщика</th>
+            <th scope="col" class="num">Кол-во</th>
+            <th scope="col" class="num">Цена за ед.</th>
+            <th scope="col" class="num">Сумма</th>
+            <th scope="col">Отгрузка</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty" hidden>
+        <span data-icon="search"></span>
+        <h3>Позиции не найдены</h3>
+        <p>Проверьте название или измените фильтр.</p>
+        <button id="reset" class="link">Сбросить поиск и фильтр</button>
+      </div>
+      <div class="subtotal"></div>
+    </section>
+    <footer>
+      <span>Гектор · Кабинет покупателя</span>
+      <span>Демонстрационные данные. Изображения товаров условные.</span>
+    </footer>
+  </main>
+  <dialog aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title"></h2>
+      <button class="icon-btn" id="close" aria-label="Закрыть" autofocus><span data-icon="close"></span></button>
+    </div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
