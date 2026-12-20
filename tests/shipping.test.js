@@ -35,3 +35,15 @@ test('Unknown lead times have no date, even for quoted items', () => {
   assert.deepEqual(result.unknown, [changed])
   assert.deepEqual(result.groups, [])
 })
+
+test('Windows stay chronological even if the input arrives in reverse order', () => {
+  const reversed = groupByWindow([...order.items].reverse())
+  assert.deepEqual(reversed.groups.map(g => [g.start, g.end, g.amount]), [[2, 3, 6584400], [5, 7, 6594200]])
+  assert.deepEqual(calendar('2026-12-18', []), [])
+})
+
+test('Calendar rolls into January, ignoring holidays as disclosed in the UI', () => {
+  assert.deepEqual(dates('2026-12-29', 0), ['2026-12-31', '2027-01-01'])
+  assert.deepEqual(dates('2026-12-29', 1), ['2027-01-05', '2027-01-06', '2027-01-07'])
+  assert.match(windowLabel(calendar('2026-12-29', groups), 0), /декабр.*январ/)
+})

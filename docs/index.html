@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb">
+  <meta name="theme-color" content="#f4f6fa">
   <meta name="robots" content="noindex, nofollow">
+  <noscript><style>#loading { display: none; }</style></noscript>
   <title>Заявка | Гектор</title>
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,7 +26,7 @@
         <div id="scenarios" hidden>
           <strong>Состояние заявки</strong>
           <div id="choices" role="group" aria-label="Сценарии демо"></div>
-          <p>Учебные данные. Изменения видны только на этой странице.</p>
+          <p>Выберите этап, чтобы увидеть заявку глазами покупателя. Данные учебные.</p>
         </div>
       </div>
     </div>
@@ -48,7 +49,7 @@
       </div>
       <div class="page-actions">
         <button class="control plan" aria-haspopup="dialog"><span data-icon="calendar"></span>План отгрузки</button>
-        <button class="control" id="print"><span data-icon="printer"></span><span class="print-label">Печать</span></button>
+        <button class="control" id="print" title="Распечатать всю заявку"><span data-icon="printer"></span><span class="print-label">Печать</span></button>
       </div>
     </div>
 
@@ -71,21 +72,25 @@
       <section class="amount card" aria-label="Сумма и оплата" id="invoice"></section>
     </div>
 
-    <section class="card products" id="items" aria-labelledby="list-title">
+    <section class="card products" id="items" tabindex="-1" aria-labelledby="list-title">
       <div class="toolbar">
         <h2 id="list-title">Состав заявки</h2>
         <div class="filters" role="group" aria-label="Фильтр по статусу">
           <button data-filter="all" aria-pressed="true">Все <span></span></button>
           <button data-filter="matched" aria-pressed="false">Подобраны <span></span></button>
-          <button data-filter="pending" aria-pressed="false">Ждут подбора <span></span></button>
+          <button data-filter="pending" aria-pressed="false">В подборе <span></span></button>
         </div>
         <div class="tools">
           <label class="search">
             <span data-icon="search"></span>
-            <input id="query" type="search" aria-label="Поиск по названию или артикулу" placeholder="Поиск товаров" autocomplete="off">
+            <input id="query" type="search" aria-label="Поиск по названию или артикулу" placeholder="Товар, артикул" autocomplete="off">
           </label>
           <button class="control" id="export" title="Выгрузить видимые позиции в CSV" aria-label="Скачать таблицу в CSV"><span data-icon="sheet"></span>CSV</button>
         </div>
+      </div>
+      <div class="results" hidden>
+        <span id="result-text"></span>
+        <button class="link" id="clear-all">Сбросить<span data-icon="close"></span></button>
       </div>
       <div role="status" class="sr" id="found"></div>
       <table aria-labelledby="list-title">
@@ -106,9 +111,10 @@
         <span data-icon="search"></span>
         <h3>Позиции не найдены</h3>
         <p>Проверьте название или измените фильтр.</p>
-        <button id="reset" class="link">Сбросить поиск и фильтр</button>
+        <button id="reset" class="link">Показать все товары</button>
       </div>
       <div class="subtotal"></div>
+      <div class="print-only">Учебная заявка. Не для оплаты.</div>
     </section>
     <footer>
       <span>Гектор · Кабинет покупателя</span>

@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { scenarios, stages, snapshot, describe, selectItems, shipping, money, csv } from '../docs/order.js'
+import { scenarios, stages, snapshot, describe, selectItems, tableView, validateOrder, shipping, money, csv } from '../docs/order.js'
 
 const material = name => readFileSync(new URL('../docs/materials/' + name, import.meta.url))
 const order = JSON.parse(material('order.json'))
@@ -81,4 +81,52 @@ test('The invoice is the original training PDF', () => {
   assert.equal(bytes.subarray(0, 5).toString(), '%PDF-')
   assert.equal(createHash('sha256').update(bytes).digest('hex'),
     '2ef1a0789df8505bd1e3615409a79b0af3f1978f07ba7931021730a383d8c7fd')
+})
+
+test('Search accepts multiple words, punctuation and Latin or Cyrillic size separators', () => {
+  for (const term of ['труба 160', '160   труба', 'DEMO 008', 'DEMO008', 'demo‑008']) {
+    const result = tableView(current.items, 'all', term)
+    assert.deepEqual(result.visible.map(i => i.id), [8])
+    assert.equal(result.subtotal, 4_870_000)
+  }
+  for (const term of ['110×3,2', '110x3.2', '110х3,2']) {
+    assert.deepEqual(selectItems(current.items, 'all', term).map(i => i.id), [1])
+  }
+})
+
+test('Search counts reflect both tees but only the quoted tee has a price', () => {
+  const all = tableView(current.items, 'all', 'ТРОЙНИК')
+  const pending = tableView(current.items, 'pending', 'ТРОЙНИК')
+  assert.deepEqual(all.counts, { all: 2, matched: 1, pending: 1 })
+  assert.deepEqual(pending.counts, all.counts)
+  assert.equal(all.subtotal, 588_000)
+  assert.equal(pending.subtotal, null)
+  assert.equal(current.total, order.totalKopecks)
+})
+
+test('Empty results and intake have no subtotal, even with filters applied', () => {
+  const empty = tableView(current.items, 'matched', 'болт')
+  assert.deepEqual(empty, { visible: [], counts: { all: 0, matched: 0, pending: 0 }, subtotal: null })
+  const initial = tableView(snapshot(order, 'received').items, 'all')
+  assert.equal(initial.counts.pending, 10)
+  assert.equal(initial.subtotal, null)
+})
+
+test('Filtered export contains only visible items and respects shipping state', () => {
+  const lines = tableView(current.items, 'matched', 'тройник').visible
+  const exported = csv(lines, true).split('\r\n')
+  assert.equal(exported.length, 2)
+  assert.match(exported[1], /DEMO-005/)
+  assert.match(exported[1], /"5880,00";"Отгружено"$/)
+})
+
+test('Inconsistent totals or missing prices abort loading instead of showing a false invoice', () => {
+  assert.doesNotThrow(() => validateOrder(order))
+  for (const key of ['unitPriceKopecks', 'lineTotalKopecks']) {
+    const broken = structuredClone(order)
+    broken.items[0][key] = null
+    assert.throws(() => validateOrder(broken))
+  }
+  assert.throws(() => validateOrder({ ...order, totalKopecks: 0 }))
+  assert.throws(() => validateOrder({ ...order, processedCount: 10 }))
 })

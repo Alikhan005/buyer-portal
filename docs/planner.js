@@ -3,6 +3,9 @@ import { money } from './order.js'
 import { calendar, groupByWindow, windowLabel, localDate } from './shipping.js'
 
 const weekdays = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб']
+const forms = new Intl.PluralRules('ru-RU')
+const positionForms = { one: 'позиция', few: 'позиции', many: 'позиций' }
+const dayForms = { one: 'день', few: 'дня', many: 'дней' }
 let selected = localDate()
 
 export function openPlanner(view, openDialog, escape) {
@@ -12,7 +15,7 @@ export function openPlanner(view, openDialog, escape) {
       <summary>
         <span class="batch-symbol">${icon('truck')}</span>
         <span class="when"><strong data-window="${index}"></strong>
-          <small>${batch.items.length} ${batch.items.length === 2 ? 'позиции' : 'позиций'} · ${batch.start}–${batch.end} раб. ${batch.end === 3 ? 'дня' : 'дней'}</small>
+          <small>${batch.items.length} ${positionForms[forms.select(batch.items.length)]} · ${batch.start}–${batch.end} раб. ${dayForms[forms.select(batch.end)]}</small>
         </span>
         <b>${money(batch.amount)}</b>
         ${icon('down')}
@@ -31,7 +34,7 @@ export function openPlanner(view, openDialog, escape) {
     <p class="intro">Выберите условную дату поступления оплаты. В календаре появятся возможные дни отгрузки со склада.</p>
     <div class="calendar-card">
       <label for="paid-on">Дата оплаты
-        <input type="date" id="paid-on" min="2000-01-01" max="2099-12-01" required value="${selected}">
+        <input type="date" id="paid-on" min="2000-01-01" max="2099-12-31" required value="${selected}">
       </label>
       <div id="days" aria-hidden="true"></div>
       <p id="date-message" role="status"></p>
@@ -52,7 +55,8 @@ export function openPlanner(view, openDialog, escape) {
     blocks.hidden = !valid
     strip.hidden = !valid
     if (!valid) {
-      message.textContent = 'Укажите дату с 01.01.2000 по 01.12.2099.'
+      document.querySelector('.date-summary').textContent = ''
+      message.textContent = 'Укажите дату с 01.01.2000 по 31.12.2099.'
       return
     }
     selected = input.value
